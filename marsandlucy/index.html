@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#103127"><title>Mars &amp; Lucy • Games and adventures</title>
+<meta name="description" content="Meet Mars and Lucy, two real dogs starring in their own games. Explore The Backyard, watch Mars &amp; Lucy TV and preview their coloring book, A Dog’s Life.">
+<meta property="og:image" content="https://summonmars.com/marsandlucy/backyard.webp">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@500;700;800&amp;display=swap">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#103127;color:#fff8df;font:17px/1.5 system-ui}main{width:min(92%,1080px);margin:auto}nav,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0;font-size:15px;font-weight:700}a{color:inherit;text-decoration:none}a:hover{color:#ffda64}nav a:first-child{margin-right:auto;font-size:21px;letter-spacing:-1px;color:#ffdc76}img{width:100%;border-radius:20px;display:block}h1,h2,h3{letter-spacing:-.04em;line-height:1.08;margin:0}h1{font-size:clamp(31px,5vw,58px)}h2{font-size:34px;margin-bottom:20px}h3{font-size:30px}p{margin:12px 0;color:#d5e4cf;max-width:640px}section{padding:36px 0;border-bottom:1px solid #ffffff30}article{background:#fff6dc;color:#14382a;border-radius:26px;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:30px;padding:24px}article p{color:#375448}strong{display:block;color:#a14717;letter-spacing:.12em;font-size:12px;margin-bottom:8px}.play{display:inline-block;padding:13px 24px;background:#ffce51;border-radius:36px;color:#163025;font-weight:800;box-shadow:0 4px #b77a14;margin:4px 0 12px}.play:hover{background:#ffe187;color:#14382a}small{display:block;font-size:13px}details{margin-top:18px}summary{cursor:pointer;font-weight:700}footer{color:#bad5bc;font-size:14px}@media(max-width:760px){article{grid-template-columns:1fr;padding:16px;gap:18px}section{padding:25px 0}nav{font-size:14px}article img{border-radius:14px}}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:min(22vw,258px);gap:12px;margin-top:24px}
+#dogs button{padding:0;border:0;border-radius:18px;overflow:hidden;background:#ffedca;cursor:pointer;color:#14382a;font-size:26px}
+.photos button:first-child{grid-row:span 2}.photos img{height:100%;object-fit:cover;border-radius:0;transition:transform .25s}.photos button:nth-child(2) img{object-fit:contain}.photos button:last-child img{object-position:50% 20%}.photos button:hover img{transform:scale(1.035)}
+#dogs dialog{padding:0;background:transparent;border:none;color:white;width:min(94vw,1000px);max-width:none;max-height:98dvh}
+dialog::backdrop{background:#06140fee}body:has(dialog[open]){overflow:hidden}
+dialog img{height:72dvh;object-fit:contain;touch-action:pan-y pinch-zoom}
+.controls{display:flex;align-items:center;justify-content:space-between;text-align:center;gap:12px;margin-top:12px;font-size:15px}
+#dogs dialog button{flex:none;width:44px;height:44px;border-radius:50%}.close{position:absolute;right:4px;top:4px}
+@media(max-width:700px){.photos{grid-template-columns:1fr 1fr;grid-auto-rows:50vw;gap:9px}.photos button:first-child{grid-row:auto;grid-column:span 2}.photos button:first-child img{object-position:center 32%}}
+.shots{min-width:0}.shots img{height:auto;aspect-ratio:844/390}.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.strip button{background:none;border:0;padding:3px;border-radius:10px;cursor:pointer}.strip img{border-radius:7px}.strip [aria-pressed=true]{outline:3px solid #a45812}
+.episodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,22px);margin:22px 0}
+.episodes a{font-size:clamp(14px,2vw,20px);font-weight:750;line-height:1.25}
+.episodes span{display:block;position:relative;margin-bottom:10px}
+.episodes img{aspect-ratio:9/16;object-fit:cover;border-radius:14px}
+.episodes span:after{content:"▶";position:absolute;bottom:7%;left:50%;transform:translateX(-50%);background:#103127e6;color:#ffdc76;border:1px solid #ffdc76;border-radius:50%;width:2.3em;line-height:2.3;text-align:center;text-indent:.15em}
+.episodes a:hover span:after{background:#ffdc76;color:#103127}
+.channels{display:flex;flex-wrap:wrap;gap:8px 16px}
+.channels a{font-size:15px;padding:12px 18px}
+@media(max-width:600px){.channels a{flex:1 0 100%;text-align:center}nav{gap:10px}nav a:first-child{width:100%}}
+#books article{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(24px,5vw,64px);padding:clamp(20px,4vw,44px)}
+#books .cover{width:min(100%,340px);margin:auto;border-radius:5px;box-shadow:0 10px 22px #39250040}
+#books h3{font-size:clamp(29px,3.3vw,44px)}
+#books .soon{margin:22px auto 0;text-align:center;color:#ffdc76;font-weight:700}
+@media(max-width:760px){#books article{grid-template-columns:1fr}#books .cover{max-width:245px}nav a:first-child{width:100%}nav{row-gap:10px}}
+@media(max-width:470px){nav{display:grid;grid-template-columns:1fr 1fr}nav a:first-child{grid-column:span 2}}
+body{font-family:Nunito,system-ui,sans-serif;font-weight:500}
+h1,h2,h3,nav a:first-child,.play,summary,.episodes a,.soon{font-family:Fredoka,system-ui,sans-serif;font-weight:600;letter-spacing:.005em}
+h1,h2,nav a:first-child{font-weight:700;color:#ffdc76}
+nav a:first-child{font-size:25px}
+h2{font-size:clamp(36px,4vw,50px)}
+#books .soon{font-size:22px}
+.cover-link{display:block;width:min(100%,340px);margin:auto;cursor:zoom-in}
+#dogs dialog button.close,#book-view .close{display:grid;place-items:center;border:2px solid white;background:#103127;color:white;font:700 30px/1 system-ui;box-shadow:0 2px 9px #0008;cursor:pointer;z-index:2;width:44px;height:44px;border-radius:50%}
+#book-view{padding:0;border:0;overflow:visible;background:none;width:min(90vw,67dvh,714px);max-width:none;max-height:none}
+#book-view .close{right:-12px;top:-14px}
+#book-view img{width:100%;height:auto;aspect-ratio:714/924;border-radius:5px}
+#book-view.back::after{content:"";position:absolute;right:5.5%;bottom:3.5%;width:25%;height:5.8%;background:repeating-linear-gradient(90deg,#111 0 1%,white 1% 2%,#111 2% 4%,white 4% 6%,#111 6% 6.7%,white 6.7% 8%,#111 8% 11%,white 11% 12%,#111 12% 13%,white 13% 16%,#111 16% 17%,white 17% 18%);border:solid white;border-width:clamp(3px,.7vw,8px);box-sizing:border-box}
+nav .merch-label{white-space:nowrap}
+nav .merch-label small{color:#ffdc76;font-size:.82em}
+@media(max-width:925px){nav a:first-child{width:100%}}
+@media(max-width:660px){nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 6px}nav a:first-child,nav a:last-child{grid-column:1/-1}}
+@media(max-width:340px){nav{font-size:12px}}
+</style></head>
+<body><main>
+<nav><a href="./">Mars &amp; Lucy</a><a href="#games">Games</a><a href="#tv">Mars &amp; Lucy TV</a><a href="#books">Coloring Books</a><span class="merch-label">Merch <small>(coming soon)</small></span><a href="#dogs">Meet the dogs</a></nav>
+<img src="./backyard.webp" alt="Mars and Lucy bounding across a sunny backyard">
+<section id="games"><h1>Games</h1><p>One player controls both dogs at once.</p>
+<article><div class="shots"><img id="stagePreview" src="./stage-2.webp" alt="Two bridges and pressure plates at Twin Falls"><div class="strip" role="group" aria-label="Gameplay previews"><button aria-pressed="false"><img src="./stage-0.webp" alt="Mars and Lucy learning the controls in the backyard"></button><button aria-pressed="false"><img src="./stage-1.webp" alt="Lucy and Mars at the crate and gated hedges"></button><button aria-pressed="true"><img src="./stage-2.webp" alt="Two bridges and pressure plates at Twin Falls"></button><button aria-pressed="false"><img src="./stage-3.webp" alt="Lucy’s low tunnel and the boulder Mars can push"></button></div></div>
+<script>
+const preview=document.querySelector('#stagePreview'),choices=document.querySelectorAll('.strip button')
+for(const button of choices)button.onclick=()=>{
+ for(const item of choices)item.setAttribute('aria-pressed',item===button)
+ preview.src=button.firstChild.src
+ preview.alt=button.firstChild.alt
+}
+</script>
+<div><strong>PRIVATE PLAYTEST</strong><h3>The Backyard</h3><p>Steer Mars with your left thumb and Lucy with your right. Lucy can slip through gaps too small for Mars. Mars can roll boulders Lucy can’t budge. Open gates, cross the bridges at Twin Falls and guide each dog to the right house.</p>
+<a class="play" href="https://marsandlucy.summonmars-com.workers.dev/">▶ &nbsp; Play The Backyard</a><small>Google sign-in required · Approved tester only</small></div></article>
+<details><summary>How to play</summary><p>Turn your phone sideways. Push a stick to the edge to run. In the jump lesson, lift your thumb and quickly touch the stick again while steering. Tap Controls to adjust their size and position. With a gamepad, use the bumpers to jump and the triggers to sprint. On a keyboard, use WASD and the arrow keys.</p><p>Tap View to follow Mars or Lucy, see the whole map, or return to Team. You can also press C or the View button on a gamepad.</p><p>Each stage hides 3 or 4 bones. Every 30 you collect earns 1,000 points. Your first hint each day is free, then hints cost 3 bones each. Spending bones keeps your score intact.</p><p>Progress saves on this device when each dog gets home. Choose Continue Game to pick up where you left off.</p></details></section>
+<section id="tv">
+<h2>Mars &amp; Lucy TV</h2>
+<p>Mars rides a motorcycle. Lucy goes snorkeling. Put a pie between them and it’s anyone’s game.</p>
+<div class="episodes">
+<a href="https://www.youtube.com/shorts/WVHxQ4P0RF4" target="_blank" rel="noopener noreferrer" aria-label="Watch Pie Eating Contest on YouTube"><span><img loading="lazy" src="https://i.ytimg.com/vi/WVHxQ4P0RF4/hqdefault.jpg" alt=""></span>Pie Eating Contest</a>
+<a href="https://www.youtube.com/shorts/DeJfW-bjnJo" target="_blank" rel="noopener noreferrer" aria-label="Watch Dog on a Hog on YouTube"><span><img loading="lazy" src="https://i.ytimg.com/vi/DeJfW-bjnJo/hqdefault.jpg" alt=""></span>Dog on a Hog</a>
+<a href="https://www.youtube.com/shorts/QtkopnC1fik" target="_blank" rel="noopener noreferrer" aria-label="Watch Lucy Goes Snorkeling on YouTube"><span><img loading="lazy" src="https://i.ytimg.com/vi/QtkopnC1fik/hqdefault.jpg" alt=""></span>Lucy Goes Snorkeling</a>
+</div>
+<div class="channels">
+<a class="play" href="https://www.tiktok.com/@mars.lucy.tv" target="_blank" rel="noopener noreferrer">TikTok · @mars.lucy.tv</a>
+<a class="play" href="https://www.youtube.com/@MarsandLucy/shorts" target="_blank" rel="noopener noreferrer">YouTube · @MarsandLucy</a>
+</div>
+</section>
+<section id="books">
+<h2>Coloring Books</h2>
+<article>
+<a class="cover-link" href="books/cover.webp" aria-label="Enlarge front cover"><img class="cover" src="books/cover.webp" loading="lazy" alt="Mars and Lucy holding crayons on the cover of A Dog’s Life"></a>
+<div>
+<strong>LUCID IMAGE STUDIO</strong>
+<h3>Mars &amp; Lucy – A Dog’s Life</h3>
+<p><strong>In production · Expected in 1–2 weeks</strong>Follow Mars and Lucy through 20 adventures to color, from everyday mischief to the wild places their imaginations take them.</p>
+<a class="play" href="books/cover.webp">Front cover</a> <a class="play" href="books/back.webp">Back cover</a>
+</div>
+</article>
+<p class="soon">More coloring books coming soon.</p>
+</section>
+<dialog id="book-view" aria-label="Book cover preview"><button class="close" aria-label="Close cover preview">×</button><img alt=""></dialog>
+<script>
+const bookView=document.getElementById('book-view')
+document.querySelectorAll('#books a[href^="books/"]').forEach(link=>link.addEventListener('click',event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+ event.preventDefault()
+ const back=link.href.endsWith('/back.webp')
+ bookView.classList.toggle('back',back)
+ const cover=bookView.querySelector('img')
+ cover.alt='Mars and Lucy – A Dog’s Life, '+(back?'back':'front')+' cover'
+ cover.src=link.href
+ bookView.showModal()
+}))
+bookView.querySelector('button').onclick=()=>bookView.close()
+bookView.onclick=e=>{if(e.target===bookView)bookView.close()}
+</script>
+<section id="dogs"><h2>Meet Mars &amp; Lucy</h2><p>Two real dogs star in these games. Mars is the big gray pit bull with a white chest. Lucy is the little white terrier with a pink collar and four black spots on her left thigh.</p><p>In The Backyard, look for Mars in the blue ring and Lucy in the pink one.</p>
+<div class="photos">
+<button><img loading="lazy" src="gallery/9779.webp" alt="Mars grinning in the autumn sun"></button>
+<button><img loading="lazy" src="gallery/8814.webp" alt="Lucy showing off her heart-shaped tag and four spots"></button>
+<button><img loading="lazy" src="gallery/9594.webp" alt="Lucy singing by the window"></button>
+<button><img loading="lazy" src="gallery/8865.webp" alt="Mars rolling in the grass"></button>
+<button><img loading="lazy" src="gallery/9593.webp" alt="Lucy on the deck in her black jacket"></button>
+</div>
+<dialog aria-label="Mars and Lucy photo gallery">
+<button class="close" aria-label="Close gallery">×</button>
+<img alt="">
+<div class="controls"><button aria-label="Previous photo">←</button><span aria-live="polite"></span><button aria-label="Next photo">→</button></div>
+</dialog>
+<script>
+const photos=[...document.querySelectorAll('.photos button')], viewer=document.querySelector('#dogs dialog'), photo=viewer.querySelector('img')
+let current=0,origin
+function display(n){
+ current=(n+photos.length)%photos.length
+ const item=photos[current].firstElementChild
+ photo.src=item.src
+ photo.alt=item.alt
+ viewer.querySelector('span').textContent=(current+1)+' / '+photos.length+' · '+item.alt
+}
+photos.forEach((button,i)=>button.onclick=()=>{display(i);viewer.showModal()})
+viewer.querySelector('.close').onclick=()=>viewer.close()
+viewer.querySelector('.controls button').onclick=()=>display(current-1)
+viewer.querySelector('.controls button:last-child').onclick=()=>display(current+1)
+viewer.onkeydown=e=>{if(e.key==='ArrowLeft')display(current-1);if(e.key==='ArrowRight')display(current+1)}
+photo.ontouchstart=e=>origin=e.touches.length===1?e.touches[0]:null
+photo.ontouchend=e=>{
+ if(!origin)return
+ const end=e.changedTouches[0],dx=end.clientX-origin.clientX
+ if(Math.abs(dx)>Math.max(40,Math.abs(end.clientY-origin.clientY)))display(current-Math.sign(dx))
+ origin=null
+}
+</script>
+</section>
+<footer><a href="/#games">← Summon Mars</a><a href="#games">Back to games ↑</a></footer>
+<div id="visitors" style="text-align:center;opacity:.28;font-size:12px;letter-spacing:.06em;padding-bottom:18px;font-variant-numeric:tabular-nums"></div>
+<script>
+(async()=>{
+ const key='marsandlucy.visited'
+ let seen=false
+ try{seen=!!localStorage.getItem(key)}catch{}
+ const response=await fetch('https://marsandlucy-visits.summonmars-com.workers.dev/',{method:seen?'GET':'POST',credentials:'omit',referrerPolicy:'no-referrer'})
+ if(!response.ok)return
+ const n=await response.json()
+ if(!Number.isSafeInteger(n))return
+ document.getElementById('visitors').textContent=n.toLocaleString()+(n===1?' visitor':' visitors')
+ try{localStorage.setItem(key,'1')}catch{}
+})().catch(()=>{})
+</script>
+</main></body></html>
