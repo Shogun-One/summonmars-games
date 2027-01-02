@@ -8,15 +8,11 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&amp;family=Nunito:wght@500;700;800&amp;display=swap">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101627;color:#fff8df;font:17px/1.5 system-ui}main{width:min(92%,1080px);margin:auto}nav,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:22px 0;font-size:15px;font-weight:700}a{color:inherit;text-decoration:none}a:hover{color:#ffda64}nav a:first-child{margin-right:auto;font-size:21px;letter-spacing:-1px;color:#ffdc76}img{width:100%;border-radius:20px;display:block}h1,h2,h3{letter-spacing:-.04em;line-height:1.08;margin:0}h1{font-size:clamp(31px,5vw,58px)}h2{font-size:34px;margin-bottom:20px}h3{font-size:30px}p{margin:12px 0;color:#d5e4cf;max-width:640px}section{padding:36px 0;border-bottom:1px solid #ffffff30}article{background:#fff6dc;color:#14382a;border-radius:26px;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:30px;padding:24px}article p{color:#375448}strong{display:block;color:#a14717;letter-spacing:.12em;font-size:12px;margin-bottom:8px}.play{display:inline-block;padding:13px 24px;background:#ffce51;border-radius:36px;color:#163025;font-weight:800;box-shadow:0 4px #b77a14;margin:4px 0 12px}.play:hover{background:#ffe187;color:#14382a}small{display:block;font-size:13px}details{margin-top:18px}summary{cursor:pointer;font-weight:700}footer{color:#bad5bc;font-size:14px}@media(max-width:760px){article{grid-template-columns:1fr;padding:16px;gap:18px}section{padding:25px 0}nav{font-size:14px}article img{border-radius:14px}}
-.photos{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:min(22vw,258px);gap:12px;margin-top:24px}
-#dogs button{padding:0;border:0;border-radius:18px;overflow:hidden;background:#ffedca;cursor:pointer;color:#14382a;font-size:26px}
-.photos button:first-child{grid-row:span 2}.photos img{height:100%;object-fit:cover;border-radius:0;transition:transform .25s}.photos button:nth-child(2) img{object-fit:contain}.photos button:last-child img{object-position:50% 20%}.photos button:hover img{transform:scale(1.035)}
 #dogs dialog{padding:0;background:transparent;border:none;color:white;width:min(94vw,1000px);max-width:none;max-height:98dvh}
 dialog::backdrop{background:#06140fee}body:has(dialog[open]){overflow:hidden}
 dialog img{height:72dvh;object-fit:contain;touch-action:pan-y pinch-zoom}
 .controls{display:flex;align-items:center;justify-content:space-between;text-align:center;gap:12px;margin-top:12px;font-size:15px}
 #dogs dialog button{flex:none;width:44px;height:44px;border-radius:50%}.close{position:absolute;right:4px;top:4px}
-@media(max-width:700px){.photos{grid-template-columns:1fr 1fr;grid-auto-rows:50vw;gap:9px}.photos button:first-child{grid-row:auto;grid-column:span 2}.photos button:first-child img{object-position:center 32%}}
 .shots{min-width:0}.shots img{height:auto;aspect-ratio:844/390}.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.strip button{background:none;border:0;padding:3px;border-radius:10px;cursor:pointer}.strip img{border-radius:7px}.strip [aria-pressed=true]{outline:3px solid #a45812}
 body{font-family:Nunito,system-ui,sans-serif;font-weight:500}
 h1,h2,h3,nav a:first-child,.play,summary,.episodes a,.soon{font-family:Fredoka,system-ui,sans-serif;font-weight:600;letter-spacing:.005em}
@@ -102,13 +98,24 @@ bookView.onclick=e=>{if(e.target===bookView)bookView.close()}
 <section id="gear">
 <h2>Gear</h2><p>Coming soon</p>
 </section>
-<section id="dogs"><h2>Meet Mars &amp; Lucy</h2><p>Meet the two real dogs behind the videos and games. Mars is the big gray pit bull with a white chest. Lucy is the little white terrier with a pink collar and four black spots on her left thigh.</p>
+<section id="dogs" aria-labelledby="album-title">
+<div class="label">The family album</div>
+<h2 id="album-title">Meet Mars &amp; Lucy</h2>
+<p>Meet the real dogs behind the adventures. Mars is the gray pit bull with the white chest. Lucy is the little terrier with four spots and a lot to say.</p>
+<div class="filters" role="group" aria-label="Show photos of" hidden>
+<button aria-pressed="true" data-filter="All">All photos</button>
+<button aria-pressed="false" data-filter="Mars">Mars</button>
+<button aria-pressed="false" data-filter="Lucy">Lucy</button>
+</div>
 <div class="photos">
-<button><img loading="lazy" src="gallery/9779.webp" alt="Mars grinning in the autumn sun"></button>
-<button><img loading="lazy" src="gallery/8814.webp" alt="Lucy showing off her heart-shaped tag and four spots"></button>
-<button><img loading="lazy" src="gallery/9594.webp" alt="Lucy singing by the window"></button>
-<button><img loading="lazy" src="gallery/8865.webp" alt="Mars rolling in the grass"></button>
-<button><img loading="lazy" src="gallery/9593.webp" alt="Lucy on the deck in her black jacket"></button>
+<button data-dog="Mars" aria-haspopup="dialog"><span><img loading="lazy" src="gallery/10106.webp" alt="Mars tilts his head in his black harness beside a tripod" style="object-position:50% 59%"></span>Did you say walk?</button>
+<button data-dog="Lucy" aria-haspopup="dialog"><span><img loading="lazy" src="gallery/9594.webp" alt="Lucy sings by the sunny window" style="object-position:50% 50%"></span>The morning solo</button>
+<button data-dog="Mars" aria-haspopup="dialog"><span><img loading="lazy" src="gallery/8897.webp" alt="Mars wears a yellow raincoat beside the black Challenger" style="object-position:50% 68%"></span>Rain check</button>
+<button data-dog="Lucy" aria-haspopup="dialog"><span><img loading="lazy" src="gallery/9593.webp" alt="Lucy stands on the deck in her black jacket" style="object-position:50% 12%"></span>Jacket weather</button>
+<button data-dog="Mars" aria-haspopup="dialog"><span><img loading="lazy" src="gallery/5376.webp" alt="Mars looks up from the green turf, tail wagging" style="object-position:50% 52%"></span>Waiting for the throw</button>
+<button data-dog="Lucy" aria-haspopup="dialog"><span><img loading="lazy" src="gallery/8814.webp" alt="Lucy shows her heart tag and four black spots" style="object-position:50% 36%"></span>Four little spots</button>
+<button data-dog="Mars" aria-haspopup="dialog"><span><img loading="lazy" src="gallery/8865.webp" alt="Mars rolls on his back in the grass" style="object-position:50% 46%"></span>Scratch that itch</button>
+<button data-dog="Mars" aria-haspopup="dialog"><span><img loading="lazy" src="gallery/9779.webp" alt="Mars grins in the autumn sun" style="object-position:50% 50%"></span>Solar powered</button>
 </div>
 <dialog aria-label="Mars and Lucy photo gallery">
 <button class="close" aria-label="Close gallery">×</button>
@@ -116,16 +123,27 @@ bookView.onclick=e=>{if(e.target===bookView)bookView.close()}
 <div class="controls"><button aria-label="Previous photo">←</button><span aria-live="polite"></span><button aria-label="Next photo">→</button></div>
 </dialog>
 <script>
-const photos=[...document.querySelectorAll('.photos button')], viewer=document.querySelector('#dogs dialog'), photo=viewer.querySelector('img')
+const filters=document.querySelector('.filters')
+filters.hidden=false
+const allPhotos=[...document.querySelectorAll('.photos button')]
+let photos=allPhotos
+filters.querySelectorAll('button').forEach(btn=>btn.onclick=()=>{
+ for(const item of filters.children)item.setAttribute('aria-pressed',item===btn)
+ photos=allPhotos.filter(card=>{
+   card.hidden=btn.dataset.filter!=='All' && card.dataset.dog!==btn.dataset.filter
+   return !card.hidden
+ })
+})
+const viewer=document.querySelector('#dogs dialog'), photo=viewer.querySelector('img')
 let current=0,origin
 function display(n){
  current=(n+photos.length)%photos.length
- const item=photos[current].firstElementChild
+ const item=photos[current].querySelector('img')
  photo.src=item.src
  photo.alt=item.alt
  viewer.querySelector('span').textContent=(current+1)+' / '+photos.length+' · '+item.alt
 }
-photos.forEach((button,i)=>button.onclick=()=>{display(i);viewer.showModal()})
+allPhotos.forEach(button=>button.onclick=()=>{display(photos.indexOf(button));viewer.showModal()})
 viewer.querySelector('.close').onclick=()=>viewer.close()
 viewer.querySelector('.controls button').onclick=()=>display(current-1)
 viewer.querySelector('.controls button:last-child').onclick=()=>display(current+1)
