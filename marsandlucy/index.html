@@ -51,6 +51,9 @@ h2{font-size:clamp(36px,4vw,50px)}
  #dogs p{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.photos button{transition:none}}
+#books .buy{display:grid;place-items:center;padding:5px 3px;min-height:44px;font-size:clamp(13px,1.45vw,17px);margin:10px 0 4px}
+#books .series-link{margin:12px 0 24px;padding:12px 19px}
+@media(max-width:810px){#books .series-intro p{margin-bottom:6px}#books .series-link{margin-bottom:38px}}
 </style>
 <link rel="stylesheet" href="./show.css?v=album-grid2">
 </head>
@@ -79,21 +82,25 @@ h2{font-size:clamp(36px,4vw,50px)}
 <div class="series-intro"><div class="label">Lucid Image Studio</div>
 <h2>Coloring Books</h2>
 <p>Three books. 60 adventures to color.</p>
+<a class="play series-link" href="https://www.amazon.com/dp/B0HXZN3SZJ" target="_blank" rel="noopener noreferrer">View series on Amazon ↗</a>
 </div>
 <div class="shelf">
 <div class="volume">
 <a class="cover-link" href="books/cover.webp" aria-label="Enlarge A Dog’s Life front cover"><img src="books/cover.webp" alt="A Dog’s Life" loading="lazy"></a>
 <small>Book 1</small><h3>A Dog’s Life</h3>
+<a class="play buy" href="https://www.amazon.com/dp/B0HX7J5FQK" target="_blank" rel="noopener noreferrer" aria-label="Buy A Dog’s Life on Amazon">Buy on Amazon</a>
 <a class="reverse" href="books/back.webp" aria-label="Enlarge A Dog’s Life back cover">Back cover</a>
 </div>
 <div class="volume">
 <a class="cover-link" href="books/front-2.webp" aria-label="Enlarge Twice the Trouble front cover"><img src="books/front-2.webp" alt="Twice the Trouble" loading="lazy"></a>
 <small>Book 2</small><h3>Twice the Trouble</h3>
+<a class="play buy" href="https://www.amazon.com/dp/B0HXZXP2FN" target="_blank" rel="noopener noreferrer" aria-label="Buy Twice the Trouble on Amazon">Buy on Amazon</a>
 <a class="reverse" href="books/back-2.webp" aria-label="Enlarge Twice the Trouble back cover">Back cover</a>
 </div>
 <div class="volume">
 <a class="cover-link" href="books/front-3.webp" aria-label="Enlarge Triple the Trouble front cover"><img src="books/front-3.webp" alt="Triple the Trouble" loading="lazy"></a>
 <small>Book 3</small><h3>Triple the Trouble</h3>
+<a class="play buy" href="https://www.amazon.com/dp/B0HYJVNPYM" target="_blank" rel="noopener noreferrer" aria-label="Buy Triple the Trouble on Amazon">Buy on Amazon</a>
 <a class="reverse" href="books/back-3.webp" aria-label="Enlarge Triple the Trouble back cover">Back cover</a>
 </div>
 </div>
